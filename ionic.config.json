@@ -1,0 +1,7 @@
+{
+  "name": "TurismoGPS",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

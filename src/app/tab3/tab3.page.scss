@@ -1,0 +1,329 @@
+/* Header banner with smooth gradient */
+.header-banner {
+  background: linear-gradient(135deg, var(--ion-color-primary, #3880ff) 0%, #1d5ec2 100%);
+  padding: 28px 20px 42px 20px;
+  color: #ffffff;
+  position: relative;
+  
+  h1 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.5px;
+  }
+  
+  p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.85;
+    line-height: 1.4;
+  }
+}
+
+.container-padding {
+  padding: 0 16px 24px 16px;
+  margin-top: -20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Base card styling */
+ion-card {
+  margin: 0 0 20px 0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  background: #ffffff;
+}
+
+.card-header-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  .header-icon {
+    font-size: 22px;
+    color: var(--ion-color-primary);
+  }
+  
+  ion-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ion-color-dark, #1e1e1e);
+  }
+}
+
+ion-card-content {
+  padding: 16px;
+}
+
+/* Settings Toggle */
+.toggle-item {
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 8px;
+  
+  h2 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    margin: 0 0 3px 0;
+  }
+  
+  p {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  ion-toggle {
+    padding-left: 12px;
+  }
+}
+
+/* Location details box */
+.location-details-box {
+  background: var(--ion-color-step-50, #f4f7f9);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  padding: 14px;
+  border-radius: 12px;
+  margin: 14px 0 16px 0;
+  border-left: 4px solid var(--ion-color-primary);
+  
+  .box-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    
+    ion-icon {
+      font-size: 16px;
+      color: var(--ion-color-primary);
+    }
+  }
+  
+  .box-desc {
+    font-size: 11.5px;
+    color: var(--ion-color-step-600, #5f6368);
+    margin: 6px 0 10px 0;
+    line-height: 1.4;
+  }
+  
+  .coords-display {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+    padding-top: 8px;
+  }
+  
+  .coords-label {
+    font-weight: 600;
+    color: var(--ion-color-medium);
+  }
+  
+  .coords-val {
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    margin-left: 6px;
+  }
+}
+
+/* Simulated state box styling */
+.location-details-box.simulated-box {
+  border-left-color: var(--ion-color-warning);
+  background: rgba(255, 196, 9, 0.06);
+  
+  .box-header ion-icon {
+    color: #ff9f00;
+  }
+  
+  .coords-val {
+    color: #ff9f00;
+  }
+}
+
+.action-btn {
+  --border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  
+  .spinning {
+    animation: rotateSpin 1.2s infinite linear;
+  }
+}
+
+/* Stats Card grid layout */
+.stat-box {
+  background: var(--ion-color-step-50, #f4f7f9);
+  padding: 14px 10px;
+  border-radius: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+  border: 1px solid rgba(0, 0, 0, 0.01);
+}
+
+.stat-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ion-color-primary);
+  line-height: 1.1;
+}
+
+.stat-val-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ion-color-dark);
+  line-height: 1.2;
+}
+
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+}
+
+.stat-label-with-val {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+}
+
+.stat-col-left {
+  padding-right: 6px;
+}
+
+/* Category distribution */
+.breakdown-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ion-color-dark);
+  margin: 22px 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.category-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ion-color-step-50, #f4f7f9);
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.01);
+  
+  .breakdown-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ion-color-step-800);
+  }
+  
+  ion-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+}
+
+/* Info Card */
+.app-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ion-color-step-600);
+  margin: 0 0 16px 0;
+}
+
+.tech-box {
+  background: var(--ion-color-step-50, #f4f7f9);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.tech-box-title {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  padding-bottom: 4px;
+}
+
+.tech-row {
+  padding: 6px 0;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  color: var(--ion-color-dark);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Spin Animation */
+@keyframes rotateSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Dark mode overrides */
+@media (prefers-color-scheme: dark) {
+  ion-card {
+    background: #1e1e1e;
+    border-color: rgba(255, 255, 255, 0.03);
+  }
+  
+  .location-details-box {
+    background: #272727;
+    border-color: rgba(255, 255, 255, 0.03);
+  }
+  
+  .location-details-box.simulated-box {
+    background: rgba(255, 196, 9, 0.04);
+  }
+  
+  .stat-box, .breakdown-item, .tech-box {
+    background: #272727;
+    border-color: rgba(255, 255, 255, 0.02);
+  }
+  
+  .tech-row {
+    border-bottom-color: rgba(255, 255, 255, 0.03);
+  }
+}

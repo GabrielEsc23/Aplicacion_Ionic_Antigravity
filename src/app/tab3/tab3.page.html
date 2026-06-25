@@ -1,0 +1,140 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Ajustes e Info</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <div class="banner-content">
+      <h1>Panel de Control</h1>
+      <p>Configuración del GPS y estadísticas generales de la app</p>
+    </div>
+  </div>
+
+  <div class="container-padding">
+    <!-- Location Settings Card -->
+    <ion-card class="settings-card">
+      <ion-card-header>
+        <div class="card-header-icon-row">
+          <ion-icon name="options-outline" color="primary" class="header-icon"></ion-icon>
+          <ion-card-title>Configuración de GPS</ion-card-title>
+        </div>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item class="toggle-item">
+            <ion-label>
+              <h2>Simular Ubicación</h2>
+              <p>Fija las coordenadas en Madrid para pruebas de distancia.</p>
+            </ion-label>
+            <ion-toggle [checked]="isSimulating" (ionChange)="onSimulationToggle($event)"></ion-toggle>
+          </ion-item>
+        </ion-list>
+
+        <!-- Simulated vs Real Banner Info -->
+        <div class="location-details-box" [class.simulated-box]="isSimulating">
+          <div class="box-header">
+            <ion-icon [name]="isSimulating ? 'shield-checkmark-outline' : 'compass-outline'"></ion-icon>
+            <span class="box-title">{{ isSimulating ? 'Ubicación de Prueba Activa' : 'GPS del Dispositivo Activo' }}</span>
+          </div>
+          <p class="box-desc" *ngIf="isSimulating">
+            Estás simulando estar en la **Puerta del Sol (Madrid)**. Las distancias mostradas serán de pocos metros o kilómetros.
+          </p>
+          <p class="box-desc" *ngIf="!isSimulating">
+            Se está consultando el sensor GPS real de tu dispositivo. Si estás lejos de España, las distancias serán elevadas (miles de km).
+          </p>
+          <div class="coords-display" *ngIf="userCoords">
+            <span class="coords-label">Coordenadas:</span>
+            <span class="coords-val">{{ userCoords.latitude.toFixed(6) }}, {{ userCoords.longitude.toFixed(6) }}</span>
+          </div>
+        </div>
+
+        <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="refreshLocation()" [disabled]="isLoadingLocation">
+          <ion-icon slot="start" name="refresh-outline" [class.spinning]="isLoadingLocation"></ion-icon>
+          Actualizar Ubicación
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Stats Card -->
+    <ion-card class="stats-card">
+      <ion-card-header>
+        <div class="card-header-icon-row">
+          <ion-icon name="stats-chart-outline" color="primary" class="header-icon"></ion-icon>
+          <ion-card-title>Estadísticas en Tiempo Real</ion-card-title>
+        </div>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <ion-grid class="ion-no-padding">
+          <ion-row>
+            <ion-col size="6" class="stat-col-left">
+              <div class="stat-box">
+                <span class="stat-num">{{ totalPlacesCount }}</span>
+                <span class="stat-label">Lugares cargados</span>
+              </div>
+            </ion-col>
+            <ion-col size="6">
+              <div class="stat-box">
+                <span class="stat-val-text text-truncate">{{ nearestPlaceName }}</span>
+                <span class="stat-label-with-val" *ngIf="nearestPlaceDist !== 'N/A'">Lugar más cercano ({{ nearestPlaceDist }})</span>
+                <span class="stat-label" *ngIf="nearestPlaceDist === 'N/A'">Lugar más cercano</span>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <h3 class="breakdown-title">Distribución por Categorías</h3>
+        <div class="category-breakdown-list">
+          @for (stat of categoryStats; track stat.name) {
+            <div class="breakdown-item">
+              <span class="breakdown-name">{{ stat.name }}</span>
+              <ion-badge [color]="stat.color">{{ stat.count }}</ion-badge>
+            </div>
+          }
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- App Info Card -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <div class="card-header-icon-row">
+          <ion-icon name="information-circle-outline" color="primary" class="header-icon"></ion-icon>
+          <ion-card-title>Acerca de Turismo GPS</ion-card-title>
+        </div>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p class="app-desc">
+          **Turismo GPS** es una guía de viaje inteligente que te ayuda a localizar monumentos, museos y bellezas naturales a tu alrededor mediante geolocalización satelital.
+        </p>
+
+        <div class="tech-box">
+          <span class="tech-box-title">Detalles Técnicos</span>
+          <ion-grid class="ion-no-padding">
+            <ion-row class="tech-row">
+              <ion-col size="6"><strong>Framework:</strong></ion-col>
+              <ion-col size="6" class="ion-text-right">Ionic + Angular 20</ion-col>
+            </ion-row>
+            <ion-row class="tech-row">
+              <ion-col size="6"><strong>Map Engine:</strong></ion-col>
+              <ion-col size="6" class="ion-text-right">Leaflet JS</ion-col>
+            </ion-row>
+            <ion-row class="tech-row">
+              <ion-col size="6"><strong>Hardware Plugin:</strong></ion-col>
+              <ion-col size="6" class="ion-text-right">Capacitor GPS</ion-col>
+            </ion-row>
+            <ion-row class="tech-row">
+              <ion-col size="6"><strong>Desarrollo:</strong></ion-col>
+              <ion-col size="6" class="ion-text-right">Antigravity AI</ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

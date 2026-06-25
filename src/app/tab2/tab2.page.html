@@ -1,0 +1,22 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Mapa de Atractivos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshLocation()" title="Actualizar GPS">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Map container -->
+  <div id="leaflet-map" class="full-screen-map"></div>
+
+  <!-- Float Action Button to recenter on user location -->
+  <ion-fab vertical="bottom" horizontal="start" slot="fixed">
+    <ion-fab-button (click)="recenterOnUser()" color="light" class="custom-fab-btn" title="Centrar en mi ubicación">
+      <ion-icon name="locate-outline" color="primary"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

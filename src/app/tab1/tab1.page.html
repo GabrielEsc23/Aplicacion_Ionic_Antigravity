@@ -1,0 +1,116 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Turismo GPS</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshLocation()" [disabled]="isLoadingLocation" title="Actualizar GPS">
+        <ion-icon slot="icon-only" name="refresh-outline" [class.spinning]="isLoadingLocation"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  
+  <ion-progress-bar type="indeterminate" *ngIf="isLoadingLocation"></ion-progress-bar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Header background design for modern style -->
+  <div class="header-banner">
+    <div class="banner-content">
+      <h1>Explora Sitios Turísticos</h1>
+      <p>Descubre monumentos, museos y naturaleza a tu alrededor</p>
+    </div>
+  </div>
+
+  <!-- GPS Status Banner -->
+  <div class="gps-status-bar" [class.error-bar]="locationError">
+    <div class="gps-info" *ngIf="userCoords && !locationError">
+      <ion-icon name="compass-outline" class="gps-icon" [class.pulsing]="isLoadingLocation"></ion-icon>
+      <div class="gps-text">
+        <span class="gps-title">GPS Activo</span>
+        <span class="gps-coords">Lat: {{ userCoords.latitude.toFixed(5) }}, Lng: {{ userCoords.longitude.toFixed(5) }}</span>
+      </div>
+    </div>
+    
+    <div class="gps-info" *ngIf="locationError">
+      <ion-icon name="alert-circle-outline" class="gps-icon error-icon"></ion-icon>
+      <div class="gps-text">
+        <span class="gps-title error-title">Error de GPS</span>
+        <span class="gps-coords">{{ locationError }}</span>
+      </div>
+    </div>
+
+    <div class="gps-badge">
+      <ion-badge color="warning" *ngIf="isSimulating">Simulado</ion-badge>
+      <ion-badge color="success" *ngIf="!isSimulating && userCoords">Real</ion-badge>
+    </div>
+  </div>
+
+  <!-- Search and Categories -->
+  <div class="search-filter-section">
+    <ion-searchbar 
+      placeholder="Buscar sitios, monumentos..." 
+      [value]="searchQuery" 
+      (ionInput)="onSearchChange($event)"
+      debounce="300"
+      class="custom-searchbar">
+    </ion-searchbar>
+
+    <!-- Horizontal Category Selector -->
+    <div class="category-scroll">
+      @for (category of categories; track category) {
+        <ion-chip 
+          [class.chip-active]="selectedCategory === category" 
+          [color]="selectedCategory === category ? 'primary' : 'medium'"
+          (click)="selectCategory(category)"
+          class="custom-chip">
+          <ion-label>{{ category }}</ion-label>
+        </ion-chip>
+      }
+    </div>
+  </div>
+
+  <!-- Tourist Places List -->
+  <div class="places-list-container">
+    @if (filteredPlaces.length === 0) {
+      <div class="empty-state">
+        <ion-icon name="map-outline" class="empty-icon"></ion-icon>
+        <h3>No se encontraron lugares</h3>
+        <p>Prueba buscando con otros términos o cambia la categoría de filtro.</p>
+      </div>
+    } @else {
+      @for (place of filteredPlaces; track place.id) {
+        <ion-card class="place-card" (click)="goToDetail(place.id)">
+          <div class="card-image-wrapper">
+            <img [src]="place.image" [alt]="place.name" loading="lazy" />
+            <div class="card-image-overlay"></div>
+            
+            <div class="category-badge-container">
+              <ion-badge [color]="getCategoryColor(place.category)">{{ place.category }}</ion-badge>
+            </div>
+
+            <div class="rating-badge-container">
+              <ion-icon name="star"></ion-icon>
+              <span>{{ place.rating }}</span>
+            </div>
+          </div>
+
+          <ion-card-header>
+            <div class="card-title-row">
+              <ion-card-title class="card-title">{{ place.name }}</ion-card-title>
+              
+              <!-- Distance Badge -->
+              <div class="distance-badge" *ngIf="place.distanceStr">
+                <ion-icon name="location-outline"></ion-icon>
+                <span>{{ place.distanceStr }}</span>
+              </div>
+            </div>
+            <ion-card-subtitle class="card-address">{{ place.address }}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p class="card-description">{{ place.description }}</p>
+          </ion-card-content>
+        </ion-card>
+      }
+    }
+  </div>
+</ion-content>

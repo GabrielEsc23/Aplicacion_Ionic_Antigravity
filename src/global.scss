@@ -1,0 +1,156 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Import Leaflet CSS */
+@import "leaflet/dist/leaflet.css";
+
+/* --- Custom Leaflet Map Styles --- */
+
+/* Fix leaflet pane overflow & index issues */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+/* Custom User Location Pulsing Dot */
+.user-location-marker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px !important;
+  height: 30px !important;
+}
+.user-location-marker .dot {
+  width: 14px;
+  height: 14px;
+  background-color: #3880ff;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+.user-location-marker .pulse {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: rgba(56, 128, 255, 0.4);
+  border-radius: 50%;
+  animation: gpsPulse 1.8s infinite ease-out;
+  z-index: 1;
+}
+@keyframes gpsPulse {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Custom Pin Markers for Places */
+.custom-pin-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 32px !important;
+  height: 40px !important;
+}
+.custom-pin-marker .pin-body {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.3);
+  border: 1.5px solid #ffffff;
+  transition: transform 0.2s ease;
+}
+.custom-pin-marker .pin-body:hover {
+  transform: rotate(-45deg) scale(1.1);
+}
+.custom-pin-marker .pin-icon {
+  transform: rotate(45deg);
+  color: #ffffff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.custom-pin-marker .pin-shadow {
+  width: 8px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  margin-top: 1px;
+  filter: blur(0.5px);
+}
+
+/* Category Colors */
+.pin-parque {
+  background: #2dd36f !important; /* Success Green */
+}
+.pin-museo {
+  background: #eb445a !important; /* Danger Red */
+}
+.pin-monumento {
+  background: #ffc409 !important; /* Warning Yellow */
+}
+.pin-naturaleza {
+  background: #3dc2ff !important; /* Secondary Sky Blue */
+}
+
+/* Leaflet Popup customization */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  padding: 4px;
+  border: 1px solid var(--ion-color-light-shade, #e0e0e0);
+}
+.leaflet-popup-content {
+  margin: 8px 12px;
+  line-height: 1.4;
+}
+.leaflet-popup-tip {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+

@@ -1,0 +1,87 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1" text="Explorar" icon="arrow-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del Sitio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="hero-image-container" [style.background-image]="'url(' + place?.image + ')'">
+    <div class="hero-overlay"></div>
+    <div class="hero-category">
+      <ion-badge [color]="getCategoryColor(place?.category || '')">{{ place?.category }}</ion-badge>
+    </div>
+  </div>
+
+  <div class="content-container">
+    <div class="header-section">
+      <h1 class="place-name">{{ place?.name }}</h1>
+      <div class="rating-badge">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <span class="rating-val">{{ place?.rating }}</span>
+      </div>
+    </div>
+
+    <!-- Quick Info Cards Grid -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon-wrapper location-color">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+        <div class="info-text">
+          <span class="info-label">Distancia</span>
+          <span class="info-value font-highlight">{{ distanceStr }}</span>
+          <span class="info-sublabel" *ngIf="isSimulating">(Simulada)</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon-wrapper time-color">
+          <ion-icon name="time-outline"></ion-icon>
+        </div>
+        <div class="info-text">
+          <span class="info-label">Horario</span>
+          <span class="info-value">{{ place?.hours }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon-wrapper fee-color">
+          <ion-icon name="cash-outline"></ion-icon>
+        </div>
+        <div class="info-text">
+          <span class="info-label">Precio</span>
+          <span class="info-value">{{ place?.fee }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="description-section">
+      <h2>Descripción</h2>
+      <p class="description-text">{{ place?.description }}</p>
+      
+      <div class="extended-details" *ngIf="place?.details">
+        <p>{{ place?.details }}</p>
+      </div>
+
+      <div class="address-item">
+        <ion-icon name="location-outline" color="medium"></ion-icon>
+        <div class="address-text">
+          <span class="address-label">Dirección</span>
+          <span class="address-value">{{ place?.address }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <div class="action-section">
+      <ion-button expand="block" shape="round" color="primary" class="map-btn" (click)="viewOnMap()">
+        <ion-icon slot="start" name="map-outline"></ion-icon>
+        Ver en el Mapa
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

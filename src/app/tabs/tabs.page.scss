@@ -1,0 +1,35 @@
+ion-tab-bar {
+  --background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.03);
+  height: 60px;
+  padding-bottom: env(safe-area-inset-bottom); /* iOS home indicator safe area support */
+
+  ion-tab-button {
+    --color: var(--ion-color-medium, #8e8e93);
+    --color-selected: var(--ion-color-primary, #3880ff);
+    font-size: 10px;
+    font-weight: 600;
+    
+    ion-icon {
+      font-size: 22px;
+      margin-bottom: 2px;
+      transition: transform 0.2s ease;
+    }
+    
+    &.tab-selected ion-icon {
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* Dark mode adjustment for tab bar */
+@media (prefers-color-scheme: dark) {
+  ion-tab-bar {
+    --background: rgba(20, 20, 20, 0.85);
+    border-top-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+  }
+}
